@@ -43,3 +43,45 @@ the middle of a message, the next client takes over automatically.
 - `server`: no global variable. The receiving state lives in a `static`
   structure inside the signal handler.
 
+### Bonus
+
+- **Message acknowledgement:** after the final `'\0'` the server answers with
+  `SIGUSR2` instead of `SIGUSR1`; the client then prints
+  `Message received by the server (N bytes).`
+- **Unicode support:** the bonus server buffers the bytes of each UTF-8
+  character (1 to 4 bytes, detected from the leading byte) and writes the
+  whole character at once. Invalid bytes are printed as they are, so they never
+  block the output.
+
+## Instructions
+
+Compile:
+
+```sh
+make          # builds ./server and ./client
+make bonus    # builds ./server_bonus and ./client_bonus
+make clean    # removes object files
+make fclean   # removes object files and executables
+make re       # rebuilds everything
+```
+
+Run (in two terminals):
+
+```sh
+./server
+# Server PID: 4242
+
+./client 4242 "Hello, 42!"
+```
+
+Bonus:
+
+```sh
+./server_bonus
+./client_bonus 4242 "Merhaba dünya 🚀 日本語"
+# Message received by the server (29 bytes).
+```
+
+The client returns `1` and prints an error for a wrong number of arguments,
+an invalid or non-existent PID, or a server that stops responding.
+
