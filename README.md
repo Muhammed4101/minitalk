@@ -85,3 +85,17 @@ Bonus:
 The client returns `1` and prints an error for a wrong number of arguments,
 an invalid or non-existent PID, or a server that stops responding.
 
+## Resources
+
+- `man 2 sigaction`, `man 2 kill`, `man 7 signal`, `man 3 usleep`
+- [The GNU C Library – Signal Handling](https://www.gnu.org/software/libc/manual/html_node/Signal-Handling.html)
+- [Linux man page: signal(7) – standard signals are not queued](https://man7.org/linux/man-pages/man7/signal.7.html)
+- [UTF-8 – RFC 3629](https://www.rfc-editor.org/rfc/rfc3629)
+- [42 Norm / norminette](https://github.com/42School/norminette)
+
+### AI usage
+
+An AI assistant (Claude) was used to produce a first version of the code, the
+Makefile and this README, and to write test scripts (speed, Unicode, several
+clients, invalid PIDs, a client killed mid-message). All the code was then
+reviewed, tested and checked with `norminette`.
